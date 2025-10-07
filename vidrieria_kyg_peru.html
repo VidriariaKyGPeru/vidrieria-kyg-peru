@@ -7,8 +7,8 @@
   <meta name="description" content="Vidriería KYG Perú - Ventanas, puertas de vidrio, vitrinas y espejos. Calidad, instalación y atención profesional." />
   <style>
     :root{
-      --accent: #0b5ed7; /* azul */
-      --accent-2: #ffffff; /* blanco */
+      --accent: #0b5ed7;
+      --accent-2: #ffffff;
       --muted: #6b7280;
       --card-bg: #f8fafc;
       --radius: 12px;
@@ -41,22 +41,15 @@
     footer{margin-top:34px;padding:24px 20px;background:#08192b;color:#fff;border-top-left-radius:18px;border-top-right-radius:18px}
     .contact{display:flex;gap:12px;align-items:center}
     .contact a{color:#fff;text-decoration:none;font-weight:700}
-
-    /* carrito modal simple */
     .cart{position:fixed;right:18px;bottom:18px;background:var(--accent);color:white;padding:12px;border-radius:14px;box-shadow:0 8px 22px rgba(11,78,215,0.18);cursor:pointer}
     .cart-count{background:#fff;color:var(--accent);padding:4px 8px;border-radius:999px;margin-left:8px;font-weight:700}
-
-    /* responsive */
     @media(max-width:640px){
       .hero{flex-direction:column;text-align:left;padding:28px 16px}
       .hero h1{font-size:26px}
       header{padding:12px}
       nav a{display:none}
     }
-    /* small util */
     .muted{color:var(--muted)}
-
-    /* contact form */
     form input, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef8;margin-bottom:10px}
     form button{width:100%}
   </style>
@@ -100,7 +93,7 @@
       </div>
 
       <div class="grid" id="productGrid">
-        <!-- product cards inserted by JS -->
+        <!-- productos insertados por JS -->
       </div>
     </section>
 
@@ -159,12 +152,19 @@
   </footer>
 
   <script>
-    // Productos iniciales (puedes editarlos)
     const products = [
-      {id:1,title:'Ventana de aluminio con vidrio templado',price:450, img:'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=60', desc:'Ventana resistente, ideal para hogares.'},
-      {id:2,title:'Puerta de vidrio corrediza',price:1200, img:'https://images.unsplash.com/photo-1580584127326-6f6b6f1b3c5b?auto=format&fit=crop&w=800&q=60', desc:'Diseño moderno para interiores y comercios.'},
-      {id:3,title:'Vitrina de exhibición',price:650, img:'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=60', desc:'Perfecta para tiendas y comercios.'},
-      {id:4,title:'Espejo a medida',price:150, img:'https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=800&q=60', desc:'Espejos con acabado pulido y corte a medida.'}
+      // Categoría 1 - Ventanas
+      {id:1,title:'Ventana Serie Diseño y Funcionalidad',price:499,img:'https://drive.google.com/uc?export=view&id=18BvQINRH9sRreCDjxy7gfGi35g_xATb3',desc:'Las ventanas serie de nuestra colección están fabricadas con materiales de alta calidad como aluminio, ofreciendo excelente resistencia y bajo mantenimiento.'},
+      // Categoría 2 - Vitrinas
+      {id:2,title:'Vitrina de mesa',price:80,img:'https://drive.google.com/uc?export=view&id=1BiXoOAuKQ7h8ZbeaSam5it5zmHpkftgc',desc:'Vitrina de mesa de 50 x 50 x 30 de fondo con 3 espacios de 16cm y puertas corredizas.'},
+      // Categoría 3 - Mamparas
+      {id:3,title:'Mamparas',price:1,img:'https://drive.google.com/uc?export=view&id=17PdGlOhmkhVtENhy7ONMkMVxdZLKroFm',desc:'Mamparas en diferentes diseños con la mejor preparación y experiencia, dando siempre calidad y garantía.'},
+      // Categoría 4 - Puertas
+      {id:4,title:'Puerta con policarbonato',price:1,img:'https://drive.google.com/uc?export=view&id=15jrUhovKvrTkvAGehO21WnYU6xlGJyD6',desc:'Puerta de aluminio con policarbonato.'},
+      // Categoría 5 - Barandas, pasamanos y otros
+      {id:5,title:'Barandas y pasamanos de acero inoxidable',price:1,img:'https://drive.google.com/uc?export=view&id=1CVNgcj5TdIemHv2s5JZGl7zKlpHCOE7g',desc:'Fabricación de barandas y pasamanos de acero inoxidable según sus diseños.'},
+      // Segunda sección general sin precio
+      {id:6,title:'PUERTAS, MAMPARAS, VITRINAS, VENTANAS, DUCHAS, VITROVEN',price:0,img:'https://drive.google.com/uc?export=view&id=1DGIcMu7lpKLu2ATjz0Ehvud52LQZ1PXL',desc:'Fabricación e instalación de: ventanas, mamparas, puertas con policarbonatos, puertas de duchas, vitrinas, repisas, espejos, cuadros etc.'}
     ];
 
     const productGrid = document.getElementById('productGrid');
@@ -172,20 +172,20 @@
     let cart = [];
 
     function renderProducts(){
-      productGrid.innerHTML = '';
-      products.forEach(p => {
+      productGrid.innerHTML='';
+      products.forEach(p=>{
         const card = document.createElement('div'); card.className='card';
-        card.innerHTML = `
+        card.innerHTML=`
           <img src="${p.img}" alt="${p.title}" />
           <div class="product-title">${p.title}</div>
           <div class="product-desc">${p.desc}</div>
-          <div style="display:flex;justify-content:space-between;align-items:center">
+          ${p.price>0?`<div style="display:flex;justify-content:space-between;align-items:center">
             <div style="font-weight:800">S/ ${p.price}</div>
             <div class="product-actions">
               <button class="btn btn-outline" onclick="viewProduct(${p.id})">Ver</button>
               <button class="btn btn-primary" onclick="addToCart(${p.id})">Añadir</button>
             </div>
-          </div>
+          </div>`:''}
         `;
         productGrid.appendChild(card);
       })
@@ -193,26 +193,25 @@
 
     function viewProduct(id){
       const p = products.find(x=>x.id===id);
-      alert(p.title + '\n\n' + p.desc + '\n\nPrecio: S/ ' + p.price);
+      alert(p.title + '\n\n' + p.desc + (p.price>0?'\n\nPrecio: S/ ' + p.price:''));
     }
 
     function addToCart(id){
       cart.push(id);
       cartCount.textContent = cart.length;
-      // sugerir pedir por whatsapp con lista
-      const list = cart.map(i=>products.find(p=>p.id===i).title + ' - S/ ' + products.find(p=>p.id===i).price).join('%0A');
+      const list = cart.map(i=>products.find(p=>p.id===i).title + (products.find(p=>p.id===i).price>0?' - S/ ' + products.find(p=>p.id===i).price:'')).join('%0A');
       const wa = `https://wa.me/51906150381?text=Hola%20KYG%20Peru,%20quiero%20pedir:%0A${list}`;
       if(confirm('Producto añadido al carrito. ¿Deseas enviar el pedido por WhatsApp ahora?')){
         window.open(wa,'_blank');
       }
     }
 
-    document.getElementById('cartBtn').addEventListener('click', ()=>{
+    document.getElementById('cartBtn').addEventListener('click',()=>{
       if(cart.length===0){alert('El carrito está vacío. Añade productos.');return}
-      const list = cart.map(i=>products.find(p=>p.id===i).title + ' - S/ ' + products.find(p=>p.id===i).price).join('\n');
-      const total = cart.reduce((s,i)=>s+products.find(p=>p.id===i).price,0);
+      const list = cart.map(i=>products.find(p=>p.id===i).title + (products.find(p=>p.id===i).price>0?' - S/ ' + products.find(p=>p.id===i).price:'')).join('\n');
+      const total = cart.reduce((s,i)=>s+(products.find(p=>p.id===i).price||0),0);
       if(confirm('Productos en carrito:\n\n'+list+'\n\nTotal: S/ '+total+'\n\nEnviar pedido por WhatsApp?')){
-        const wa = `https://wa.me/51906150381?text=Hola%20KYG%20Peru,%20quiero%20pedir:%0A${cart.map(i=>products.find(p=>p.id===i).title + ' - S/ ' + products.find(p=>p.id===i).price).join('%0A')}%0A%0ATotal:%20S/%20${total}`;
+        const wa = `https://wa.me/51906150381?text=Hola%20KYG%20Peru,%20quiero%20pedir:%0A${cart.map(i=>products.find(p=>p.id===i).title + (products.find(p=>p.id===i).price>0?' - S/ ' + products.find(p=>p.id===i).price:'' )).join('%0A')}%0A%0ATotal:%20S/%20${total}`;
         window.open(wa,'_blank');
       }
     })
@@ -223,13 +222,12 @@
       const name = data.get('name');
       const email = data.get('email');
       const msg = data.get('msg');
-      document.getElementById('formResult').textContent = 'Gracias, ' + name + '! Hemos recibido tu mensaje. Te contactaremos pronto.';
+      document.getElementById('formResult').textContent='Gracias, '+name+'! Hemos recibido tu mensaje. Te contactaremos pronto.';
       e.target.reset();
-      // Nota: Para enviar emails reales, conecta con un servicio (Formspree, Netlify Forms o backend)
     })
 
-    // render inicial
     renderProducts();
   </script>
 </body>
 </html>
+
